@@ -1,15 +1,240 @@
-*{
-    background-color: rgb(15, 14, 14);
-    margin: 0;
-    padding: 0;
+:root {
+  --primary-color: rgb(75, 11, 11);
+  --nav-bg: rgba(255, 255, 255, 0.95);
+  --nav-height: 80px;
+  --shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+  --border-radius: 10px;
 }
-h1{
-    color: white;
-    text-align: center;
-    margin-top: 20%;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'IBM Plex Sans', sans-serif;
 }
-h2{
-    color: yellow;
-    text-align: center;
-    margin-top: 20px;
+
+.main {
+  width: 100%;
+  min-height: 100vh;
+  background: linear-gradient(90deg, #f3e7e9 0%, #e3eeff 99%, #e3eeff 100%);
+}
+
+.nev {
+  height: var(--nav-height);
+  padding: 0 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--nav-bg);
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo img {
+  width: clamp(40px, 5vw, 70px);
+  height: clamp(40px, 5vw, 70px);
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+}
+
+.logo img:hover {
+  transform: scale(1.1);
+}
+
+.logo h1 {
+  font-size: clamp(1.5rem, 2vw, 2rem);
+  color: var(--primary-color);
+}
+
+.menu {
+  display: flex;
+  gap: 3rem;
+  list-style: none;
+
+}
+
+.menu li a {
+  text-decoration: none;
+  color: var(--primary-color);
+  font-size: clamp(1rem, 1.2vw, 1.2rem);
+  font-weight: 500;
+  text-transform: uppercase;
+  padding: 0.5rem 0;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.menu li a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--primary-color);
+  transition: width 0.3s ease;
+}
+
+.menu li a:hover {
+  color: #000;
+}
+
+.menu li a:hover::after {
+  width: 100%;
+}
+
+.content {
+  width: 100%;
+  min-height: 88vh;
+  padding: 2rem;
+  display: grid;
+  place-items: center;
+  margin-top: 15vh;
+}
+
+.content img {
+  width: min(90vw, 1200px);
+  height: auto;
+  aspect-ratio: 16/9;
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+}
+
+.logo2 {
+  position: relative;
+}
+
+.logo2 img {
+  width: clamp(6rem, 10vw, 10rem);
+  height: clamp(6rem, 10vw, 10rem);
+  border-radius: 50%;
+  position: absolute;
+  top: -3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: var(--shadow);
+  
+}
+
+/* Page 2 Styles */
+.page2 {
+  padding: 4rem 2rem;
+  display: flex;
+  flex-direction: column;
+    align-items: center;    
+  gap: 2rem;
+}
+
+.page2_head {
+  text-align: center;
+}
+
+.page2_head h1 {
+  font-size: clamp(2rem, 4vw, 4rem);
+  margin-bottom: 1rem;
+}
+
+button {
+  padding: 0.8em 1.6em;
+  font-size: clamp(1rem, 1.5vw, 1.5rem);
+  font-weight: 600;
+  color: white;
+  background-color: var(--primary-color);
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+  margin-top: 5vh;
+}
+
+button:hover {
+  transform: scale(1.05);
+}
+
+.page2_img {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  place-items: center;
+}
+
+.img1, .img2 {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--border-radius);
+}
+
+.page2_img img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.page2_img img:hover {
+  transform: scale(1.05);
+}
+
+@media (max-width: 768px) {
+  .nev {
+    padding: 1rem;
+    height: auto;
+  }
+
+  .menu {
+    position: fixed;
+    top: var(--nav-height);
+    left: -100%;
+    width: 100%;
+    height: calc(100vh - var(--nav-height));
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: var(--nav-bg);
+    transition: left 0.3s ease;
+  }
+
+  .menu.active {
+    left: 0;
+  }
+
+  .content {
+    padding: 1rem;
+  }
+
+  .logo2 img {
+    position: static;
+    transform: none;
+    margin: 0 auto;
+  }
+
+  .page2_head {
+    padding: 0 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .menu {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .page2_head h1 {
+    font-size: 1.5rem;
+  }
+
+  button {
+    padding: 0.6em 1.2em;
+    font-size: 1rem;
+  }
 }
